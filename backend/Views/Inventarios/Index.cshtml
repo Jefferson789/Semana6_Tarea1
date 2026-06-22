@@ -1,0 +1,71 @@
+@model IEnumerable<Semana4_Tarea1.Models.Inventario>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ProductoId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AlmacenId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cantidad)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaIngreso)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Producto)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Almacen)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Movimientos)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.ProductoId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.AlmacenId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Cantidad)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.FechaIngreso)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Producto)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Almacen)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Movimientos)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

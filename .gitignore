@@ -1,0 +1,9 @@
+# Backend (.NET)
+**/bin/
+**/obj/
+**/.vs/
+
+# Frontend (Angular)
+**/node_modules/
+**/dist/
+**/.angular/

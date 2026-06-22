@@ -1,0 +1,53 @@
+@model Semana4_Tarea1.Models.Movimiento
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+<h4>Movimiento</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+           
+            <div class="form-group">
+                <label asp-for="InventarioId" class="control-label">Inventario</label>
+                <select asp-for="InventarioId" class="form-control" asp-items="ViewBag.InventarioId">
+                    <option value="">-- Seleccione un Inventario --</option>
+                </select>
+                <span asp-validation-for="InventarioId" class="text-danger"></span>
+            </div>
+          
+            <div class="form-group">
+                <label asp-for="ProveedorId" class="control-label">Proveedor</label>
+                <select asp-for="ProveedorId" class="form-control" asp-items="ViewBag.ProveedorId">
+                    <option value="">-- Seleccione un Proveedor --</option>
+                </select>
+                <span asp-validation-for="ProveedorId" class="text-danger"></span>
+            </div>
+                       
+            <div class="form-group">
+                <label asp-for="TipoMovimiento" class="control-label">Tipo de Movimiento</label>
+                <select asp-for="TipoMovimiento" class="form-control">
+                    <option value="">-- Seleccione tipo --</option>
+                    <option value="Entrada">Entrada (Importación)</option>
+                    <option value="Salida">Salida (Exportación)</option>
+                </select>
+                <span asp-validation-for="TipoMovimiento" class="text-danger"></span>
+            </div>
+                       
+            <div class="form-group">
+                <label asp-for="FechaMovimiento" class="control-label">Fecha del Movimiento</label>
+                <input asp-for="FechaMovimiento" class="form-control" type="datetime-local" />
+                <span asp-validation-for="FechaMovimiento" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+<div class="container my-5">
+  <h2>Editar Producto</h2>
+
+  @if (cargando) {
+    <p><strong>Cargando datos...</strong></p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="guardar()">
+      
+      <div class="mb-3">
+        <label class="form-label">Nombre del Producto</label>
+        <input type="text" class="form-control" formControlName="nombre">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea class="form-control" formControlName="descripcion" rows="3"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Categoría</label>
+        <input type="text" class="form-control" formControlName="categoria">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Peso (kg)</label>
+        <input type="number" class="form-control" formControlName="pesoKg" step="0.01">
+      </div>
+
+      <button type="submit" class="btn btn-success me-2" [disabled]="cargando">
+        Guardar Cambios
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="volver()">
+        Cancelar
+        </button>
+    </form>
+  }
+</div>

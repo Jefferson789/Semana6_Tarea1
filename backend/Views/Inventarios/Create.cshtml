@@ -1,0 +1,49 @@
+@model Semana4_Tarea1.Models.Inventario
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+<h4>Inventario</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="ProductoId" class="control-label">Producto</label>
+                <select asp-for="ProductoId" class="form-control" asp-items="ViewBag.ProductoId">
+                    <option value="">-- Seleccione un Producto --</option>
+                </select>
+                <span asp-validation-for="ProductoId" class="text-danger"></span>
+            </div>
+         
+            <div class="form-group">
+                <label asp-for="AlmacenId" class="control-label">Almacén</label>
+                <select asp-for="AlmacenId" class="form-control" asp-items="ViewBag.AlmacenId">
+                    <option value="">-- Seleccione un Almacén --</option>
+                </select>
+                <span asp-validation-for="AlmacenId" class="text-danger"></span>
+            </div>
+         
+            <div class="form-group">
+                <label asp-for="Cantidad" class="control-label">Cantidad de productos en el inventario</label>
+                <input asp-for="Cantidad" class="form-control" />
+                <span asp-validation-for="Cantidad" class="text-danger"></span>
+            </div>
+        
+            <div class="form-group">
+                <label asp-for="FechaIngreso" class="control-label">Fecha de ingreso al inventario</label>
+                <input asp-for="FechaIngreso" class="form-control" type="date" />
+                <span asp-validation-for="FechaIngreso" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
